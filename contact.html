@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — AXIOM Timepieces</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--navy:#050D1A;--navy2:#091428;--navy3:#0D1E3A;--red:#C0132A;--red2:#E01530;--gold:#C9A84C;--white:#FFFFFF;--off-white:#F0EDE8;--gray:#8A9BB5;--light:#CBD5E8;}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'Montserrat',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+    ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--navy);}::-webkit-scrollbar-thumb{background:var(--red);}
+
+    .navbar{background:rgba(5,13,26,0.96)!important;backdrop-filter:blur(20px);border-bottom:1px solid rgba(192,19,42,0.3);padding:16px 0;position:fixed;width:100%;top:0;z-index:9999;}
+    .navbar-brand{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;letter-spacing:8px;color:var(--white)!important;}
+    .navbar-brand span{color:var(--red);}
+    .navbar-nav .nav-link{font-size:.75rem;color:var(--light)!important;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;margin:0 8px;position:relative;padding-bottom:4px;transition:color .3s;}
+    .navbar-nav .nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:1px;background:var(--red);transition:width .35s;}
+    .navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--white)!important;}
+    .navbar-nav .nav-link:hover::after,.navbar-nav .nav-link.active::after{width:100%;}
+    .nav-icons{display:flex;gap:18px;align-items:center;}
+    .nav-icons a{color:var(--light);font-size:.9rem;text-decoration:none;transition:color .3s;}
+    .nav-icons a:hover{color:var(--red);}
+    .navbar-toggler{border-color:rgba(192,19,42,.5);}.navbar-toggler-icon{filter:invert(1);}
+
+    /* PAGE HERO */
+    .pg-hero{min-height:65vh;background:linear-gradient(180deg,rgba(5,13,26,.6) 0%,rgba(5,13,26,.45) 40%,rgba(5,13,26,.9) 100%),url('https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=1800&q=85') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:80px;position:relative;overflow:hidden;}
+    .pg-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(192,19,42,.1) 0%,transparent 70%);}
+    .pg-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);}
+    /* vertical accent lines */
+    .pg-hero .v-line{position:absolute;top:0;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(192,19,42,.2) 40%,rgba(192,19,42,.2) 60%,transparent);}
+    .pg-hero .v-line.l{left:15%;}
+    .pg-hero .v-line.r{right:15%;}
+    .pg-eye{font-size:.62rem;font-weight:700;letter-spacing:6px;color:var(--red);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:14px;}
+    .pg-eye::before,.pg-eye::after{content:'';flex:0 0 32px;height:1px;background:var(--red);}
+    .pg-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,7rem);font-weight:700;letter-spacing:10px;text-transform:uppercase;line-height:.95;}
+    .pg-h1 em{font-style:italic;color:var(--red);}
+    .pg-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.6rem);font-weight:300;font-style:italic;color:var(--off-white);letter-spacing:2px;margin-top:14px;opacity:.85;}
+    .breadcrumb-x{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:20px;font-size:.7rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+    .breadcrumb-x a{color:var(--red);text-decoration:none;}
+
+    /* SHARED */
+    .s-eye{font-size:.6rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+    .s-eye::before{content:'';width:24px;height:1px;background:var(--red);}
+    .s-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.4rem);font-weight:700;line-height:1.1;letter-spacing:2px;}
+    .s-ttl em{font-style:italic;color:var(--red);}
+    .s-div{width:46px;height:2px;background:var(--red);margin:16px 0 22px;}
+    .btn-r{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--red);color:var(--white);padding:14px 36px;border:1px solid var(--red);text-decoration:none;transition:all .3s;display:inline-block;font-family:'Montserrat',sans-serif;cursor:pointer;}
+    .btn-r:hover{background:transparent;color:var(--red);}
+
+    /* INFO CARDS */
+    .info-sec{background:var(--navy);padding:90px 0 0;}
+    .info-card{background:var(--navy2);border:1px solid rgba(26,50,96,.6);padding:32px 24px;text-align:center;transition:all .4s;height:100%;}
+    .info-card:hover{border-color:rgba(192,19,42,.35);transform:translateY(-5px);}
+    .info-ico{width:60px;height:60px;border:1px solid rgba(192,19,42,.35);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--red);margin:0 auto 18px;transition:background .3s;}
+    .info-card:hover .info-ico{background:rgba(192,19,42,.1);}
+    .info-ttl{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+    .info-txt{font-size:.78rem;color:var(--gray);line-height:1.75;}
+    .info-txt a{color:var(--light);text-decoration:none;transition:color .3s;display:block;margin-top:4px;}
+    .info-txt a:hover{color:var(--red);}
+
+    /* FORM SECTION */
+    .form-sec{background:var(--navy);padding:90px 0 110px;}
+    .form-wrap{background:var(--navy2);border:1px solid rgba(26,50,96,.6);padding:50px 44px;}
+    .fl{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--light);margin-bottom:8px;display:block;}
+    .fi{width:100%;background:var(--navy3);border:1px solid rgba(26,50,96,.7);color:var(--white);padding:13px 16px;font-size:.82rem;font-family:'Montserrat',sans-serif;outline:none;transition:border-color .3s;margin-bottom:18px;}
+    .fi::placeholder{color:var(--gray);}
+    .fi:focus{border-color:rgba(192,19,42,.5);}
+    textarea.fi{resize:vertical;min-height:130px;}
+    select.fi option{background:var(--navy3);}
+    .submit-btn{width:100%;background:var(--red);color:var(--white);border:1px solid var(--red);padding:16px;font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-family:'Montserrat',sans-serif;cursor:pointer;transition:all .35s;}
+    .submit-btn:hover{background:transparent;color:var(--red);}
+    .success-box{display:none;background:rgba(192,19,42,.1);border:1px solid rgba(192,19,42,.4);padding:16px 20px;margin-bottom:22px;font-size:.8rem;color:var(--red);text-align:center;font-weight:600;}
+
+    /* MAP */
+    .map-sec{background:var(--navy2);padding:0 0 0;}
+    .map-wrap{border-top:2px solid rgba(192,19,42,.3);filter:grayscale(.7) brightness(.65) contrast(1.1);}
+
+    /* FAQ */
+    .faq-sec{background:var(--navy);padding:110px 0;}
+    .acc-item{background:var(--navy2);border:1px solid rgba(26,50,96,.6);margin-bottom:10px;transition:border-color .3s;}
+    .acc-item:hover{border-color:rgba(192,19,42,.3);}
+    .acc-hd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:.5px;}
+    .acc-hd .acc-ico{color:var(--red);font-size:.8rem;transition:transform .35s;}
+    .acc-hd.open .acc-ico{transform:rotate(45deg);}
+    .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+    .acc-body-inner{padding:0 22px 18px;font-size:.8rem;color:var(--gray);line-height:1.8;}
+
+    /* BOUTIQUES */
+    .boutique-sec{background:var(--navy3);padding:100px 0;}
+    .boutique-card{background:var(--navy2);border:1px solid rgba(26,50,96,.6);padding:28px 24px;transition:border-color .35s;}
+    .boutique-card:hover{border-color:rgba(192,19,42,.35);}
+    .b-city{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;margin-bottom:6px;}
+    .b-country{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+    .b-detail{font-size:.78rem;color:var(--gray);line-height:1.75;}
+    .b-hrs{font-size:.7rem;color:var(--light);margin-top:10px;letter-spacing:.5px;}
+
+    /* FOOTER */
+    footer{background:var(--navy2);border-top:2px solid rgba(192,19,42,.4);padding:80px 0 0;}
+    .f-brand{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;letter-spacing:8px;}
+    .f-brand span{color:var(--red);}
+    .f-h{font-size:.62rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:18px;padding-bottom:9px;border-bottom:1px solid rgba(192,19,42,.25);}
+    .f-ul{list-style:none;padding:0;}
+    .f-ul li{margin-bottom:9px;}
+    .f-ul a{color:var(--gray);font-size:.78rem;text-decoration:none;transition:all .3s;}
+    .f-ul a:hover{color:var(--white);padding-left:8px;}
+    .f-ci{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start;}
+    .f-ci i{color:var(--red);margin-top:2px;}
+    .f-ci span{font-size:.78rem;color:var(--gray);line-height:1.6;}
+    .soc-row{display:flex;gap:9px;margin-top:22px;}
+    .soc-a{width:36px;height:36px;border:1px solid rgba(26,50,96,.8);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:.85rem;text-decoration:none;transition:all .35s;}
+    .soc-a:hover{border-color:var(--red);color:var(--red);background:rgba(192,19,42,.1);}
+    .f-bot{border-top:1px solid rgba(26,50,96,.5);padding:20px 0;margin-top:58px;}
+    .f-bot p{font-size:.7rem;color:var(--gray);}
+    .f-bot span{color:var(--red);}
+
+    .fu{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+    .fu.vis{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">AXI<span>O</span>M</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-center" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Collections</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-icons"><a href="#"><i class="fas fa-search"></i></a><a href="#"><i class="far fa-heart"></i></a><a href="#"><i class="fas fa-shopping-bag"></i></a></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="pg-hero">
+  <div class="v-line l"></div>
+  <div class="v-line r"></div>
+  <div style="position:relative;z-index:2;width:100%;padding:0 20px;">
+    <div class="pg-eye">We'd Love to Hear From You</div>
+    <h1 class="pg-h1"><em>Contact</em><br>AXIOM</h1>
+    <p class="pg-sub">Reach the atelier. We respond within 24 hours.</p>
+    <div class="breadcrumb-x"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:.55rem;"></i><span>Contact</span></div>
+  </div>
+</section>
+
+<!-- INFO CARDS -->
+<section class="info-sec">
+  <div class="container">
+    <div class="row g-4 fu">
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="info-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info-ttl">Headquarters</div>
+          <p class="info-txt">12 Rue de Prestige<br>Geneva, Switzerland<br>CH-1202</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="info-ico"><i class="fas fa-phone-alt"></i></div>
+          <div class="info-ttl">Phone</div>
+          <p class="info-txt">
+            <a href="tel:+41220001998">+41 22 000 1998</a>
+            <a href="tel:+41220001999">+41 22 000 1999</a>
+          </p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="info-ico"><i class="fas fa-envelope"></i></div>
+          <div class="info-ttl">Email</div>
+          <p class="info-txt">
+            <a href="mailto:atelier@axiom.watch">atelier@axiom.watch</a>
+            <a href="mailto:orders@axiom.watch">orders@axiom.watch</a>
+          </p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="info-ico"><i class="fas fa-clock"></i></div>
+          <div class="info-ttl">Hours</div>
+          <p class="info-txt">Monday – Friday<br>9:00 AM – 6:00 PM CET<br>Saturday: 10AM – 3PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM + SIDE -->
+<section class="form-sec">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- FORM -->
+      <div class="col-lg-7 fu">
+        <div class="form-wrap">
+          <div class="s-eye">Send a Message</div>
+          <h2 class="s-ttl">Get in <em>Touch</em></h2>
+          <div class="s-div"></div>
+          <p style="color:var(--gray);font-size:.82rem;line-height:1.85;margin-bottom:30px;">Whether you have a question about a timepiece, need servicing advice, or want to discuss a bespoke commission — our atelier team is here.</p>
+
+          <div id="successBox" class="success-box">
+            <i class="fas fa-check-circle me-2"></i>Message received. Our atelier team will respond within 24 hours.
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <label class="fl">Full Name</label>
+              <input type="text" class="fi" placeholder="Your name"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="fl">Email Address</label>
+              <input type="email" class="fi" placeholder="your@email.com"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="fl">Phone</label>
+              <input type="tel" class="fi" placeholder="+1 000 000 0000"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="fl">Subject</label>
+              <select class="fi">
+                <option value="">Select Subject</option>
+                <option>Product Enquiry</option>
+                <option>Order Status</option>
+                <option>Warranty & Service</option>
+                <option>Bespoke Commission</option>
+                <option>Press & Media</option>
+                <option>Wholesale</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="fl">Watch Model (Optional)</label>
+              <input type="text" class="fi" placeholder="e.g. Axiom Noir Eclipse"/>
+            </div>
+            <div class="col-12">
+              <label class="fl">Your Message</label>
+              <textarea class="fi" placeholder="Tell us how we can assist you…"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="submit-btn btn-r" onclick="handleSubmit(this)"><i class="fas fa-paper-plane me-2"></i>Send Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR INFO -->
+      <div class="col-lg-5 fu">
+        <div class="s-eye">Our Atelier</div>
+        <h3 class="s-ttl">Crafted with<br><em>Care &amp; Precision</em></h3>
+        <div class="s-div"></div>
+        <p style="color:var(--gray);font-size:.83rem;line-height:1.87;margin-bottom:28px;">At AXIOM, every client interaction receives the same attention we give our timepieces. Our dedicated client relations team — many of whom are trained watchmakers — are on hand to guide you.</p>
+
+        <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:34px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;border:1px solid rgba(192,19,42,.35);display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;"><i class="fas fa-reply"></i></div>
+            <div><div style="font-size:.8rem;font-weight:700;margin-bottom:4px;">24-Hour Response</div><div style="font-size:.76rem;color:var(--gray);line-height:1.65;">All enquiries replied to within one business day.</div></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;border:1px solid rgba(192,19,42,.35);display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;"><i class="fas fa-user-tie"></i></div>
+            <div><div style="font-size:.8rem;font-weight:700;margin-bottom:4px;">Expert Consultants</div><div style="font-size:.76rem;color:var(--gray);line-height:1.65;">Speak directly with a trained horological specialist.</div></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;border:1px solid rgba(192,19,42,.35);display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;"><i class="fas fa-gem"></i></div>
+            <div><div style="font-size:.8rem;font-weight:700;margin-bottom:4px;">Bespoke Commissions</div><div style="font-size:.76rem;color:var(--gray);line-height:1.65;">Create a truly unique timepiece tailored to your vision.</div></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;border:1px solid rgba(192,19,42,.35);display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;"><i class="fas fa-tools"></i></div>
+            <div><div style="font-size:.8rem;font-weight:700;margin-bottom:4px;">Service &amp; Repair</div><div style="font-size:.76rem;color:var(--gray);line-height:1.65;">Authorised servicing for all AXIOM calibres worldwide.</div></div>
+          </div>
+        </div>
+
+        <!-- Decorative image -->
+        <div style="position:relative;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=700&q=80" alt="Atelier" style="width:100%;height:220px;object-fit:cover;display:block;"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,13,26,.7) 0%,transparent 60%);"></div>
+          <div style="position:absolute;bottom:18px;left:18px;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;">Geneva Atelier</div>
+            <div style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);">Est. 1998</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-sec">
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2761.0!2d6.1432!3d46.2044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDEyJzE1LjkiTiA2wrAwOCc0MC41IkU!5e0!3m2!1sen!2sch!4v1234567" width="100%" height="420" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- BOUTIQUES -->
+<section class="boutique-sec">
+  <div class="container">
+    <div class="row mb-5 fu text-center"><div class="col-12">
+      <div class="s-eye justify-content-center" style="display:flex;gap:12px;"><span style="width:24px;height:1px;background:var(--red);display:inline-block;margin-top:8px;"></span>Global Presence<span style="width:24px;height:1px;background:var(--red);display:inline-block;margin-top:8px;"></span></div>
+      <h2 class="s-ttl">Visit an <em>AXIOM Boutique</em></h2>
+    </div></div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fu">
+        <div class="boutique-card">
+          <div class="b-city">Geneva</div>
+          <div class="b-country">Switzerland · HQ</div>
+          <div class="b-detail">12 Rue de Prestige<br>Rive Gauche District<br>CH-1202</div>
+          <div class="b-hrs"><i class="fas fa-clock me-1" style="color:var(--red);"></i> Mon–Sat: 9AM – 6PM</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fu">
+        <div class="boutique-card">
+          <div class="b-city">London</div>
+          <div class="b-country">United Kingdom</div>
+          <div class="b-detail">48 Bond Street<br>Mayfair<br>London W1S 1RB</div>
+          <div class="b-hrs"><i class="fas fa-clock me-1" style="color:var(--red);"></i> Mon–Sat: 10AM – 7PM</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fu">
+        <div class="boutique-card">
+          <div class="b-city">Dubai</div>
+          <div class="b-country">UAE</div>
+          <div class="b-detail">Level 2, The Dubai Mall<br>Downtown Dubai<br>UAE</div>
+          <div class="b-hrs"><i class="fas fa-clock me-1" style="color:var(--red);"></i> Daily: 10AM – 10PM</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fu">
+        <div class="boutique-card">
+          <div class="b-city">Tokyo</div>
+          <div class="b-country">Japan</div>
+          <div class="b-detail">5-4-1 Minami-Aoyama<br>Minato-ku<br>Tokyo 107-0062</div>
+          <div class="b-hrs"><i class="fas fa-clock me-1" style="color:var(--red);"></i> Mon–Sun: 11AM – 8PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4 fu">
+        <div class="s-eye">FAQ</div>
+        <h2 class="s-ttl">Common <em>Questions</em></h2>
+        <div class="s-div"></div>
+        <p style="color:var(--gray);font-size:.82rem;line-height:1.87;">Can't find the answer? Contact our atelier team directly — we're always glad to help.</p>
+      </div>
+      <div class="col-lg-8 fu">
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">How long does international shipping take?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">All AXIOM orders are shipped via insured express courier. Delivery to Europe takes 1–2 business days, USA & Canada 2–4 days, Middle East & Asia 3–5 days. Each order includes real-time tracking and signature confirmation.</div></div></div>
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">What does the 2-year warranty cover?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">Your AXIOM warranty covers all manufacturing defects in movement, case, and dial for 24 months from date of purchase. It does not cover accidental damage, water damage beyond the rated depth, or strap wear.</div></div></div>
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">Can I get my watch engraved?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">Yes. AXIOM offers bespoke caseback engraving for all models. Engravings can include names, dates, coordinates, or short dedications. Contact our atelier for pricing and specifications before placing your order.</div></div></div>
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">How do I return or exchange a timepiece?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">We offer a 30-day hassle-free return policy. The watch must be in unworn condition with all original packaging, documentation, and accessories. Contact orders@axiom.watch to initiate your return — we cover the courier cost.</div></div></div>
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">Do you offer servicing for vintage AXIOM watches?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">Absolutely. Our Geneva atelier offers full servicing for all AXIOM calibres including discontinued models. We stock original spare parts for every movement we have ever produced. Contact atelier@axiom.watch with your model and serial number.</div></div></div>
+        <div class="acc-item"><div class="acc-hd" onclick="toggleFaq(this)">Are AXIOM watches available in retail stores?<i class="fas fa-plus acc-ico"></i></div><div class="acc-body"><div class="acc-body-inner">AXIOM timepieces are available exclusively through our own boutiques in Geneva, London, Dubai, and Tokyo, or directly via this website. We do not sell through third-party retailers to guarantee authenticity and service quality.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4"><div class="f-brand">AXI<span>O</span>M</div><p style="font-size:.76rem;color:var(--gray);line-height:1.8;max-width:270px;margin-top:14px;">Precision timepieces for the discerning man. Crafted with obsessive attention to detail since 1998.</p><div class="soc-row"><a href="#" class="soc-a"><i class="fab fa-instagram"></i></a><a href="#" class="soc-a"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc-a"><i class="fab fa-twitter"></i></a><a href="#" class="soc-a"><i class="fab fa-pinterest-p"></i></a><a href="#" class="soc-a"><i class="fab fa-youtube"></i></a></div></div>
+      <div class="col-sm-4 col-lg-2"><div class="f-h">Navigate</div><ul class="f-ul"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="product.html">Collections</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="col-sm-4 col-lg-2"><div class="f-h">Collections</div><ul class="f-ul"><li><a href="shop.html">Noir Series</a></li><li><a href="shop.html">Gold Reserve</a></li><li><a href="shop.html">Sport Precision</a></li><li><a href="shop.html">Steel Edition</a></li></ul></div>
+      <div class="col-sm-4 col-lg-2"><div class="f-h">Support</div><ul class="f-ul"><li><a href="#">Warranty</a></li><li><a href="#">Sizing Guide</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="col-lg-2"><div class="f-h">Contact</div><div class="f-ci"><i class="fas fa-map-marker-alt"></i><span>12 Rue de Prestige,<br>Geneva, Switzerland</span></div><div class="f-ci"><i class="fas fa-phone"></i><span>+41 22 000 1998</span></div><div class="f-ci"><i class="fas fa-envelope"></i><span>atelier@axiom.watch</span></div></div>
+    </div>
+  </div>
+  <div class="f-bot"><div class="container d-flex flex-wrap justify-content-between gap-2"><p>© 2025 <span>AXIOM</span> Timepieces. All Rights Reserved.</p><p style="font-size:.7rem;color:var(--gray);">Privacy &nbsp;|&nbsp; Terms</p></div></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*110);});},{threshold:0.1});
+  document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+  function toggleFaq(hd){
+    const body=hd.nextElementSibling;
+    const isOpen=hd.classList.contains('open');
+    document.querySelectorAll('.acc-hd').forEach(h=>{h.classList.remove('open');h.nextElementSibling.style.maxHeight=null;});
+    if(!isOpen){hd.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+  }
+
+  function handleSubmit(btn){
+    document.getElementById('successBox').style.display='block';
+    btn.innerHTML='✓ Message Sent';
+    btn.style.background='rgba(192,19,42,.2)';
+    btn.style.color='var(--red)';
+    setTimeout(()=>{
+      document.getElementById('successBox').style.display='none';
+      btn.innerHTML='<i class="fas fa-paper-plane me-2"></i>Send Message';
+      btn.style.background='var(--red)';btn.style.color='var(--white)';
+    },4000);
+  }
+</script>
+</body>
+</html>
